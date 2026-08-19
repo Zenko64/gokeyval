@@ -1,10 +1,26 @@
 package main
 
-var cache map[string]string
+import "fmt"
 
-func main() {}
+var cache = map[string]string{}
 
-func get(k string)
-func set(k string, v string) {}
-func del(k string)           {}
-func list()                  {}
+func main() {
+	set("foo", "bar")
+	list()
+}
+
+func get(k string) string {
+	return cache[k]
+}
+func set(k string, v string) {
+	cache[k] = v
+}
+func del(k string) {
+	delete(cache, k)
+}
+
+func list() {
+	for k, v := range cache {
+		fmt.Printf("%s: %s\n", k, v)
+	}
+}
