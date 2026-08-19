@@ -1,12 +1,32 @@
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+)
 
 var cache = map[string]string{}
 
+func cli() {
+	scanner := bufio.NewScanner(os.Stdin)
+	for {
+
+		fmt.Printf("> ")
+		if !scanner.Scan() {
+			fmt.Printf("\nBye!")
+			os.Exit(0)
+		}
+		cmd := scanner.Text()
+		parseCmd(cmd)
+		if err := scanner.Err(); err != nil {
+			fmt.Printf("Failed to scan command. %e", err)
+		}
+	}
+}
+
 func main() {
-	set("foo", "bar")
-	list()
+	cli()
 }
 
 func get(k string) string {
